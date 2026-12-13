@@ -2,19 +2,21 @@
     --wall: var(--theme-palette-color-8, #fff);
     --forest: var(--theme-palette-color-1, #243d01);
     --leaf: var(--theme-palette-color-2, #184001);
-    --accent: var(--mic-gold, #e2ac12);
+    --accent: #d4a574;
+    font-family: Montserrat, var(--theme-font-family, sans-serif);
     background: var(--wall);
     color: var(--forest);
 }
-.atelier-intro { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: end; min-height: 62svh; background: var(--forest); color: var(--wall); }
+.atelier-intro { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: end; min-height: min(76svh, 56rem); background: var(--forest); color: var(--wall); }
 .atelier-cover, .atelier-intro::after { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
 .atelier-cover { object-fit: cover; }
-.atelier-intro::after { content: ''; background: linear-gradient(0deg, rgb(12 24 5 / 92%), transparent 90%); }
+.atelier-intro::after { content: ''; background: linear-gradient(70deg, rgb(0 0 0 / 83%), transparent 74%), linear-gradient(0deg, rgb(0 0 0 / 48%), transparent 45%); }
 .atelier-inset, .atelier-wall, .atelier-verse, .atelier-practice { padding: clamp(2rem, 6%, 7rem) 7%; }
-.atelier-inset h1, .atelierfolge section h2 { font-family: Georgia, serif; color: inherit; font-weight: 400; line-height: 1.08; overflow-wrap: anywhere; margin: .3em 0; }
-.atelier-inset h1 { font-size: 5rem; }
+.atelier-inset h1, .atelierfolge section h2 { font-family: 'Bebas Neue', var(--theme-heading-font-family, sans-serif); color: inherit; font-weight: 400; line-height: 1; overflow-wrap: anywhere; margin: .22em 0; }
+.atelier-inset h1 { font-size: 6rem; max-width: 12ch; text-wrap: balance; }
 .atelierfolge section h2 { font-size: 3.4rem; }
-.atelier-label { display: flex; gap: .8rem; align-items: center; text-transform: uppercase; font: .875rem/1.5 monospace; }
+.atelier-label { display: flex; gap: .8rem; align-items: center; text-transform: uppercase; font-size: .8rem; font-weight: 600; line-height: 1.5; }
+.atelierfolge .atelier-next { display: inline-flex; align-items: center; gap: 1.25rem; padding: .65rem 0; border-bottom: 2px solid var(--accent); color: white; text-decoration: none; }
 .atelier-label::before { content: ''; width: 3rem; border-top: 2px solid var(--accent); }
 .atelier-nav { display: flex; flex-wrap: wrap; gap: 2rem; padding: 1rem 7%; border-bottom: 1px solid var(--forest); }
 .atelierfolge nav a, .atelierfolge section a { color: inherit; text-decoration: underline; text-underline-offset: .3em; }
@@ -24,13 +26,15 @@
 .atelier-wall img { width: 100%; max-height: 68vh; object-fit: contain; }
 .atelier-wall > div { padding: 10vh 0 23vh; }
 .atelier-verse { background: var(--leaf); color: var(--wall); }
-.atelier-verse blockquote { white-space: pre-line; border: 0; margin: 1em 0; padding: 0; font: italic 1.6rem/1.45 Georgia, serif; color: inherit; max-width: 36ch; }
+.atelier-verse blockquote { white-space: pre-line; border: 0; border-inline-start: 2px solid var(--accent); margin: 1em 0; padding: 0 0 0 1em; font: inherit; font-size: 1.5rem; line-height: 1.5; color: inherit; max-width: 36ch; }
+.atelier-practice:has(> img) { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 7%; }
+.atelier-practice > img { width: 100%; height: auto; }
 .atelier-original { max-width: var(--theme-normal-container-max-width, 1200px); margin: 2rem auto; padding: 0 5%; }
 @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
         .atelier-intro { view-timeline-name: --opening; }
         .atelier-cover { animation: atelier-pullback linear both; animation-timeline: --opening; animation-range: exit 0% exit 85%; }
-        @keyframes atelier-pullback { from { transform: scale(1.13); } to { transform: scale(1); } }
+        @keyframes atelier-pullback { from { transform: scale(1.35); } to { transform: scale(1); } }
     }
 }
 @media (max-width: 760px) {
@@ -38,6 +42,8 @@
     .atelier-inset h1 { font-size: 3rem; }
     .atelierfolge section h2 { font-size: 2.3rem; }
     .atelier-wall { display: block; }
+    .atelier-practice:has(> img) { display: block; }
+    .atelier-practice > img { margin-bottom: 1.5rem; }
     .atelier-wall figure { position: static; }
     .atelier-wall > div { padding: 2rem 0 0; }
 }

@@ -25,16 +25,17 @@ $workshop = $story_product('workshop');
 $poem = post_type_exists('gedicht') ? (get_posts(['post_type' => 'gedicht', 'post_status' => 'publish', 'posts_per_page' => 1, 'has_password' => false, 'suppress_filters' => false])[0] ?? null) : null;
 $image = $art ? get_post_thumbnail_id($art) : get_post_thumbnail_id($workshop ?: get_queried_object_id());
 $hero = $image ? wp_get_attachment_image($image, 'full', false, ['class' => 'atelier-cover', 'alt' => '', 'fetchpriority' => 'high', 'loading' => 'eager']) : '';
-$words = $poem ? trim(wp_strip_all_tags(strip_shortcodes($poem->post_excerpt ?: $poem->post_content))) : '';
+$verse_source = $poem ? strip_shortcodes($poem->post_excerpt ?: $poem->post_content) : '';
+$words = trim(wp_strip_all_tags(preg_replace('~<br\b[^>]*>|</(?:p|div|li)>~i', "\n", $verse_source)));
 $translate = 'micinterart_t';
-wp_enqueue_style('micinterart-atelierfolge', get_stylesheet_directory_uri() . '/assets/css/atelierfolge.css', [], '1.0');
+wp_enqueue_style('micinterart-atelierfolge', get_stylesheet_directory_uri() . '/assets/css/atelierfolge.css', [], '1.1');
 get_header(); ?>
-<main id="main" class="atelierfolge">
+<div class="atelierfolge">
     <header class="atelier-intro">
         <?php echo $hero; ?>
-        <div class="atelier-inset"><span class="atelier-label"><?php echo esc_html($translate('Atelierfolge', 'Studio sequence')); ?></span>
-        <h1><?php bloginfo('name'); ?></h1>
-        <p><?php echo esc_html($translate('Bild, Wort und Atelier', 'Image, word and studio')); ?></p></div>
+        <div class="atelier-inset"><span class="atelier-label"><?php bloginfo('name'); ?> / <?php echo esc_html($translate('Atelier Morsbach', 'Morsbach studio')); ?></span>
+        <h1><?php echo $art ? esc_html(get_the_title($art)) : esc_html(get_bloginfo('name')); ?></h1>
+        <?php if ($art) : ?><a class="atelier-next" href="#atelier-bild"><?php echo esc_html($translate('Vom Detail zum ganzen Bild', 'From detail to the whole work')); ?> <span aria-hidden="true">↓</span></a><?php endif; ?></div>
     </header>
     <?php if ($art || $poem || $workshop) : ?><nav class="atelier-nav" aria-label="<?php echo esc_attr($translate('Kapitel', 'Chapters')); ?>">
         <?php if ($art) : ?><a href="#atelier-bild"><?php echo esc_html($translate('Bild', 'Image')); ?></a><?php endif; ?>
@@ -51,7 +52,7 @@ get_header(); ?>
     <?php if ($poem) : ?><section id="atelier-wort" class="atelier-verse"><span class="atelier-label"><?php echo esc_html($translate('Wortpause', 'Poetry')); ?></span><h2><?php echo esc_html(get_the_title($poem)); ?></h2>
         <?php if ($words !== '') : ?><blockquote><?php echo esc_html(wp_html_excerpt($words, 240, '…')); ?></blockquote><?php endif; ?>
         <a href="<?php echo esc_url(get_permalink($poem)); ?>"><?php echo esc_html($translate('Gedicht lesen', 'Read poem')); ?> →</a></section><?php endif; ?>
-    <?php if ($workshop) : ?><section id="atelier-praxis" class="atelier-practice"><span class="atelier-label">Workshop</span><h2><?php echo esc_html(get_the_title($workshop)); ?></h2><a href="<?php echo esc_url(get_permalink($workshop)); ?>"><?php echo esc_html($translate('Zum Workshop', 'View workshop')); ?> →</a></section><?php endif; ?>
+    <?php if ($workshop) : ?><section id="atelier-praxis" class="atelier-practice"><?php echo get_the_post_thumbnail($workshop, 'large'); ?><div><span class="atelier-label">Workshop / Morsbach</span><h2><?php echo esc_html(get_the_title($workshop)); ?></h2><a href="<?php echo esc_url(get_permalink($workshop)); ?>"><?php echo esc_html($translate('Zum Workshop', 'View workshop')); ?> →</a></div></section><?php endif; ?>
     <?php if (is_page()) : while (have_posts()) : the_post(); ?><div class="entry-content atelier-original"><?php the_content(); ?></div><?php endwhile; elseif (have_posts()) : while (have_posts()) : the_post(); ?><article class="atelier-original"><h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2><?php the_excerpt(); ?></article><?php endwhile; the_posts_pagination(); endif; ?>
-</main>
+</div>
 <?php get_footer();
