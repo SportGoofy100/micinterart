@@ -28,22 +28,28 @@ $hero = $image ? wp_get_attachment_image($image, 'full', false, ['class' => 'ate
 $verse_source = $poem ? strip_shortcodes($poem->post_excerpt ?: $poem->post_content) : '';
 $words = trim(wp_strip_all_tags(preg_replace('~<br\b[^>]*>|</(?:p|div|li)>~i', "\n", $verse_source)));
 $translate = 'micinterart_t';
-wp_enqueue_style('micinterart-atelierfolge', get_stylesheet_directory_uri() . '/assets/css/atelierfolge.css', [], '1.1');
+wp_enqueue_style('micinterart-atelierfolge', get_stylesheet_directory_uri() . '/assets/css/atelierfolge.css', [], '1.2');
 get_header(); ?>
 <div class="atelierfolge">
-    <header class="atelier-intro">
+    <div class="atelier-opening"><header class="atelier-intro">
         <?php echo $hero; ?>
         <div class="atelier-inset"><span class="atelier-label"><?php bloginfo('name'); ?> / <?php echo esc_html($translate('Atelier Morsbach', 'Morsbach studio')); ?></span>
         <h1><?php echo $art ? esc_html(get_the_title($art)) : esc_html(get_bloginfo('name')); ?></h1>
         <?php if ($art) : ?><a class="atelier-next" href="#atelier-bild"><?php echo esc_html($translate('Vom Detail zum ganzen Bild', 'From detail to the whole work')); ?> <span aria-hidden="true">↓</span></a><?php endif; ?></div>
-    </header>
+    </header></div>
     <?php if ($art || $poem || $workshop) : ?><nav class="atelier-nav" aria-label="<?php echo esc_attr($translate('Kapitel', 'Chapters')); ?>">
         <?php if ($art) : ?><a href="#atelier-bild"><?php echo esc_html($translate('Bild', 'Image')); ?></a><?php endif; ?>
         <?php if ($poem) : ?><a href="#atelier-wort"><?php echo esc_html($translate('Wort', 'Word')); ?></a><?php endif; ?>
         <?php if ($workshop) : ?><a href="#atelier-praxis">Atelier</a><?php endif; ?>
     </nav><?php endif; ?>
     <?php if ($art) : ?><section id="atelier-bild" class="atelier-wall">
-        <figure><?php echo get_the_post_thumbnail($art, 'large'); ?></figure>
+        <figure class="atelier-study">
+            <div class="atelier-plate"><?php echo get_the_post_thumbnail($art, 'full'); ?></div>
+            <fieldset><legend><?php echo esc_html($translate('Werkansicht', 'Artwork view')); ?></legend>
+            <?php foreach (['whole' => $translate('Gesamtwerk', 'Whole work'), 'left' => $translate('Detail links', 'Left detail'), 'right' => $translate('Detail rechts', 'Right detail')] as $view => $caption) : ?>
+                <label><input type="radio" name="atelier-view" value="<?php echo esc_attr($view); ?>" <?php checked($view, 'whole'); ?>><span><?php echo esc_html($caption); ?></span></label>
+            <?php endforeach; ?></fieldset>
+        </figure>
         <div><span class="atelier-label"><?php echo esc_html($translate('Werkbetrachtung', 'Looking at art')); ?></span><h2><?php echo esc_html(get_the_title($art)); ?></h2>
         <p><?php echo esc_html(implode(' · ', array_filter(array_map(static function ($key) use ($art) { return get_post_meta($art, $key, true); }, ['_werk_year', '_werk_materials', '_werk_dimensions'])))); ?></p>
         <p><?php echo esc_html(wp_trim_words(get_the_excerpt($art), 42)); ?></p>

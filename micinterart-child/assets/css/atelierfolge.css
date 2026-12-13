@@ -1,8 +1,7 @@
 .atelierfolge {
     --wall: var(--theme-palette-color-8, #fff);
-    --forest: var(--theme-palette-color-1, #243d01);
-    --leaf: var(--theme-palette-color-2, #184001);
-    --accent: #d4a574;
+    --forest: #162d25;
+    --accent: #efd78a;
     font-family: Montserrat, var(--theme-font-family, sans-serif);
     background: var(--wall);
     color: var(--forest);
@@ -10,35 +9,57 @@
 .atelier-intro { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: end; min-height: min(76svh, 56rem); background: var(--forest); color: var(--wall); }
 .atelier-cover, .atelier-intro::after { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
 .atelier-cover { object-fit: cover; }
-.atelier-intro::after { content: ''; background: linear-gradient(70deg, rgb(0 0 0 / 83%), transparent 74%), linear-gradient(0deg, rgb(0 0 0 / 48%), transparent 45%); }
+.atelier-intro::after { content: ''; background: var(--forest); clip-path: polygon(0 0, 53% 0, 43% 100%, 0 100%); }
+.atelier-inset { width: 46%; z-index: 1; }
 .atelier-inset, .atelier-wall, .atelier-verse, .atelier-practice { padding: clamp(2rem, 6%, 7rem) 7%; }
 .atelier-inset h1, .atelierfolge section h2 { font-family: 'Bebas Neue', var(--theme-heading-font-family, sans-serif); color: inherit; font-weight: 400; line-height: 1; overflow-wrap: anywhere; margin: .22em 0; }
-.atelier-inset h1 { font-size: 6rem; max-width: 12ch; text-wrap: balance; }
+.atelier-inset h1 { font-size: 5.5rem; max-width: 12ch; text-wrap: balance; }
 .atelierfolge section h2 { font-size: 3.4rem; }
 .atelier-label { display: flex; gap: .8rem; align-items: center; text-transform: uppercase; font-size: .8rem; font-weight: 600; line-height: 1.5; }
 .atelierfolge .atelier-next { display: inline-flex; align-items: center; gap: 1.25rem; padding: .65rem 0; border-bottom: 2px solid var(--accent); color: white; text-decoration: none; }
 .atelier-label::before { content: ''; width: 3rem; border-top: 2px solid var(--accent); }
-.atelier-nav { display: flex; flex-wrap: wrap; gap: 2rem; padding: 1rem 7%; border-bottom: 1px solid var(--forest); }
+.atelier-nav { display: flex; flex-wrap: wrap; gap: 2rem; padding: 1rem 7%; background: var(--forest); color: var(--wall); counter-reset: chapter; }
+.atelier-nav a::before { counter-increment: chapter; content: '0' counter(chapter); color: var(--accent); font-size: .7em; margin-inline-end: .6em; }
 .atelierfolge nav a, .atelierfolge section a { color: inherit; text-decoration: underline; text-underline-offset: .3em; }
 .atelierfolge a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .atelier-wall { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 8%; align-items: start; }
 .atelier-wall figure { margin: 0; position: sticky; top: 5vh; }
 .atelier-wall img { width: 100%; max-height: 68vh; object-fit: contain; }
 .atelier-wall > div { padding: 10vh 0 23vh; }
-.atelier-verse { background: var(--leaf); color: var(--wall); }
+.atelier-verse { background: var(--forest); color: var(--wall); }
+.atelier-plate { overflow: hidden; background: var(--wall); }
+.atelier-plate img { display: block; }
+.atelier-study fieldset { border: 0; padding: 0; margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.atelier-study legend { padding: 0; margin-bottom: .5rem; font-size: .8rem; }
+.atelier-study label { position: relative; display: inline-flex; cursor: pointer; }
+.atelier-study input { position: absolute; opacity: 0; }
+.atelier-study label span { padding: .6rem .85rem; border: 1px solid var(--forest); }
+.atelier-study input:checked + span { background: var(--forest); color: white; }
+.atelier-study input:focus-visible + span { outline: 2px solid var(--forest); outline-offset: 2px; }
+.atelier-study:has([value="left"]:checked) img { transform: scale(2.4); transform-origin: 28% 48%; }
+.atelier-study:has([value="right"]:checked) img { transform: scale(2.4); transform-origin: 72% 52%; }
 .atelier-verse blockquote { white-space: pre-line; border: 0; border-inline-start: 2px solid var(--accent); margin: 1em 0; padding: 0 0 0 1em; font: inherit; font-size: 1.5rem; line-height: 1.5; color: inherit; max-width: 36ch; }
 .atelier-practice:has(> img) { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 7%; }
 .atelier-practice > img { width: 100%; height: auto; }
 .atelier-original { max-width: var(--theme-normal-container-max-width, 1200px); margin: 2rem auto; padding: 0 5%; }
 @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+    .atelier-plate img { transition: transform .55s ease; }
     @supports (animation-timeline: view()) {
-        .atelier-intro { view-timeline-name: --opening; }
-        .atelier-cover { animation: atelier-pullback linear both; animation-timeline: --opening; animation-range: exit 0% exit 85%; }
-        @keyframes atelier-pullback { from { transform: scale(1.35); } to { transform: scale(1); } }
+        .atelier-opening { min-height: 145svh; view-timeline-name: --opening; }
+        .atelier-intro { position: sticky; top: 0; min-height: 84svh; }
+        .atelier-intro::after, .atelier-inset, .atelier-cover { animation: atelier-curtain linear both; animation-timeline: --opening; animation-range: contain 0% exit 18%; }
+        .atelier-inset { animation-name: atelier-caption; }
+        .atelier-intro:focus-within .atelier-inset, .atelier-intro:focus-within::after { animation: none; }
+        .atelier-cover { animation-name: atelier-pullback; }
+        @keyframes atelier-curtain { to { transform: translateX(-55%); } }
+        @keyframes atelier-caption { to { opacity: 0; transform: translateX(-15%); } }
+        @keyframes atelier-pullback { from { transform: scale(1.55); } to { transform: scale(1); } }
     }
 }
 @media (max-width: 760px) {
     .atelier-intro { min-height: 55svh; }
+    .atelier-intro::after { clip-path: polygon(0 48%, 77% 38%, 90% 100%, 0 100%); }
+    .atelier-inset { width: 76%; }
     .atelier-inset h1 { font-size: 3rem; }
     .atelierfolge section h2 { font-size: 2.3rem; }
     .atelier-wall { display: block; }
