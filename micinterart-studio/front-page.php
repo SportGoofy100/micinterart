@@ -1,0 +1,28 @@
+<?php
+get_header();
+$bio = mica_bio();
+$portrait = $bio ? get_post_thumbnail_id($bio) : 0;
+$intro = '';
+if ($bio) {
+    if (!$portrait && preg_match('/\bwp-image-(\d+)\b/', $bio->post_content, $match)) { $portrait = (int) $match[1]; }
+    if (preg_match('~<p\b[^>]*>(.*?)</p>~is', $bio->post_content, $match)) {
+        $intro = wp_strip_all_tags(preg_replace('~<br\s*/?>~i', ' ', $match[1]));
+    }
+}
+$works = mica_products('werk');
+$events = mica_products('workshop');
+$studio_photo = (int) get_theme_mod('mica_studio_image');
+$detail = $studio_photo ?: ($works ? get_post_thumbnail_id($works[0]) : 0);
+?>
+<main id="primary" class="mica-tour">
+<section class="mica-hero<?php echo $portrait ? '' : ' no-portrait'; ?>">
+<?php if ($portrait) : ?><div class="mica-portrait"><?php echo wp_get_attachment_image($portrait, 'full', false, ['fetchpriority' => 'high', 'loading' => 'eager', 'sizes' => '(max-width: 680px) 100vw, 68vw']); ?></div><?php endif; ?>
+<div class="mica-sign"><p class="mica-mark">01 / 04 &nbsp; Morsbach</p><h1>Micaella<br><span>Cervinscaia</span></h1><div class="mica-lead"><?php echo esc_html(wp_trim_words($intro, 28, ' …')); ?></div><div class="mica-links"><?php if ($bio) : ?><a href="<?php echo esc_url(get_permalink($bio)); ?>"><?php echo esc_html(mica_text('Über mich', 'About me')); ?> ↗</a><?php endif; ?><a href="#workshops">Workshops ↓</a></div></div></section>
+<section id="atelier" class="mica-room"><div class="mica-room-head"><p class="mica-mark">02 / 04</p><h2><?php echo esc_html(mica_text('Im Atelier', 'In the studio')); ?></h2></div>
+<?php if ($detail) : ?><figure class="mica-material"><?php echo wp_get_attachment_image($detail, 'full'); ?><figcaption><?php echo esc_html($studio_photo ? mica_text('Atelier Morsbach', 'Morsbach studio') : mica_text('Werkdetail', 'Artwork detail') . ' / ' . get_the_title($works[0])); ?></figcaption></figure><?php endif; ?></section>
+<section id="workshops" class="mica-agenda"><p class="mica-mark">03 / 04 &nbsp; <?php echo esc_html(mica_text('Kalender', 'Calendar')); ?></p><h2>Workshops</h2>
+<?php foreach ($events as $event) : $date = date_create_immutable(get_post_meta($event->ID, '_workshop_datum', true), wp_timezone()); if (!$date) { continue; } ?>
+<a class="mica-event" href="<?php echo esc_url(get_permalink($event)); ?>"><time datetime="<?php echo esc_attr($date->format('Y-m-d')); ?>"><?php echo esc_html(wp_date('d. M Y', $date->getTimestamp(), wp_timezone())); ?></time><strong><?php echo esc_html(get_the_title($event)); ?></strong><span aria-hidden="true">↗</span></a><?php endforeach; ?>
+<?php if (!$events) : ?><p><?php echo esc_html(mica_text('Aktuell sind keine neuen Termine angekündigt.', 'No upcoming dates have been announced.')); ?></p><?php endif; ?><a class="mica-more" href="<?php echo esc_url(get_post_type_archive_link('workshop') ?: home_url('/workshops/')); ?>"><?php echo esc_html(mica_text('Alle Workshops', 'All workshops')); ?> ↗</a></section>
+<section id="werke" class="mica-works"><p class="mica-mark">04 / 04 &nbsp; <?php echo esc_html(mica_text('Auswahl', 'Selection')); ?></p><h2><?php echo esc_html(mica_text('Die Werke', 'The artworks')); ?></h2><div class="mica-hang"><?php foreach ($works as $work) : ?><a href="<?php echo esc_url(get_permalink($work)); ?>"><?php echo get_the_post_thumbnail($work, 'large'); ?><strong><?php echo esc_html(get_the_title($work)); ?> ↗</strong></a><?php endforeach; ?></div><a class="mica-more" href="<?php echo esc_url(home_url('/werke/')); ?>"><?php echo esc_html(mica_text('Zur Werkschau', 'View all artworks')); ?> ↗</a></section>
+</main><?php get_footer(); ?>
