@@ -1,9 +1,14 @@
 /*
 Theme Name: MicInterArt Studio
 Description: Ein Rundgang mit Micaella Cervinscaia durch Atelier, Workshops und Werke.
-Version: 1.1.0
+Version: 1.1.1
 Requires PHP: 7.4
 */
+
+.wpcf7-form label,
+.wpcf7-form .wpcf7-form-control-wrap { display: block; max-width: 100%; }
+.wpcf7-form .wpcf7-text,
+.wpcf7-form .wpcf7-textarea { box-sizing: border-box; max-width: 100%; }
 body:not(:has(main.mica-tour)) {
 	--studio-rule: #cad2c9;
 	background: var(--paper);
