@@ -5,6 +5,17 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      target:
+        description: Installation auf der Testdomain
+        type: choice
+        default: root
+        options:
+          - root
+          - staging
+
+env:
+  WP_CONTENT: ${{ inputs.target == 'staging' && '/test.micinterart.de/staging/wp-content' || '/test.micinterart.de/wp-content' }}
 
 jobs:
   lint-php:
@@ -49,7 +60,7 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           local-dir: ./micinterart-child/
-          server-dir: /test.micinterart.de/wp-content/themes/micinterart-child/
+          server-dir: ${{ env.WP_CONTENT }}/themes/micinterart-child/
           exclude: |
             **/.git*
             **/.git*/**
@@ -73,7 +84,7 @@ jobs:
           protocol: ftps
           log-level: verbose
           local-dir: ./micinterart-gallery/
-          server-dir: /test.micinterart.de/wp-content/plugins/micinterart-gallery/
+          server-dir: ${{ env.WP_CONTENT }}/plugins/micinterart-gallery/
           exclude: |
             **/.git*
             **/.git*/**
@@ -95,4 +106,4 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           local-dir: ./dist/micinterart-studio/
-          server-dir: /test.micinterart.de/wp-content/themes/micinterart-studio/
+          server-dir: ${{ env.WP_CONTENT }}/themes/micinterart-studio/
