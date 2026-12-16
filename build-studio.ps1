@@ -7,7 +7,7 @@ foreach ($pattern in @('archive-*.php','single-*.php','page-*.php','taxonomy-*.p
     Copy-Item "$legacy/$pattern" $target -Force
 }
 foreach ($dir in @('includes','assets/css')) { New-Item -ItemType Directory -Force "$target/$dir" | Out-Null }
-foreach ($module in @('gutscheine','info-banner','publikationen','review-mail','seo','shop-tiles','theme-setup','workshop-checkout')) {
+foreach ($module in @('gutscheine','publikationen','review-mail','seo','shop-tiles','theme-setup','workshop-checkout')) {
     if (Test-Path "$legacy/includes/$module.php") { Copy-Item "$legacy/includes/$module.php" "$target/includes/" -Force }
 }
 Copy-Item "$legacy/assets/css/frontend.css","$legacy/assets/css/werke-archive.css" "$target/assets/css/" -Force
