@@ -1,0 +1,3 @@
+<?php get_header(); ?><main id="primary" class="mica-page"><?php if (is_archive()) { the_archive_title('<h1>', '</h1>'); } while (have_posts()) : the_post(); ?>
+<article><?php if (is_singular()) : the_title('<h1>', '</h1>'); the_content(); wp_link_pages(); else : ?><h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2><?php the_excerpt(); endif; ?></article>
+<?php endwhile; the_posts_pagination(); ?></main><?php get_footer(); ?>
