@@ -34,8 +34,8 @@ $detail = $studio_photo ?: ($works ? get_post_thumbnail_id($works[0]) : 0);
 <a class="mica-more" href="<?php echo esc_url(get_permalink($poem)); ?>"><?php echo esc_html(mica_text('Gedicht lesen', 'Read the poem')); ?> ↗</a></section>
 <?php endif; ?>
 <section id="anfahrt" class="mica-arrival" aria-labelledby="mica-arrival-title">
-<div class="mica-atlas" aria-hidden="true"><img src="<?php echo esc_url(get_theme_file_uri('morsbach-earth.jpg')); ?>" alt="" width="1280" height="800" loading="lazy"><img class="mica-air" src="<?php echo esc_url(get_theme_file_uri('morsbach-air.jpg')); ?>" alt="" width="1280" height="800" loading="lazy"><span class="mica-pin">Morsbach</span></div>
+<div class="mica-atlas" aria-hidden="true"><img src="<?php echo esc_url(get_theme_file_uri('morsbach-earth.jpg')); ?>" alt="" width="1280" height="800" loading="lazy"><img class="mica-air" src="<?php echo esc_url(get_theme_file_uri('bitze-region.jpg')); ?>" alt="" width="1280" height="800" loading="lazy"><img class="mica-building" src="<?php echo esc_url(get_theme_file_uri('bitze-2.jpg')); ?>" alt="" width="1280" height="800" loading="lazy"><span class="mica-pin">Bitze 2</span></div>
 <div class="mica-arrival-copy"><p class="mica-mark"><?php echo esc_html($chapters . ' / ' . $chapters); ?> &nbsp; Oberbergisches Land</p><h2 id="mica-arrival-title"><?php echo esc_html(mica_text('Nach Morsbach', 'To Morsbach')); ?></h2>
-<a class="mica-more" href="https://www.google.com/maps/dir/?api=1&amp;destination=MicInterArt%2C+Morsbach"><?php echo esc_html(mica_text('Route zum Atelier', 'Directions to the studio')); ?> ↗</a></div>
+<a class="mica-more" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bitze+2%2C+51597+Morsbach"><?php echo esc_html(mica_text('Route zum Atelier', 'Directions to the studio')); ?> · Bitze 2 ↗</a></div>
 <small class="mica-map-credit">NASA Blue Marble / GIBS · Land NRW / Geobasis NRW</small></section>
 </main><?php get_footer(); ?>
