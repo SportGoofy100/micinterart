@@ -1,9 +1,71 @@
 /*
 Theme Name: MicInterArt Studio
 Description: Ein Rundgang mit Micaella Cervinscaia durch Atelier, Workshops und Werke.
-Version: 1.0.0
+Version: 1.1.0
 Requires PHP: 7.4
 */
+.mica-interior {
+	--studio-rule: #cad2c9;
+	background: var(--paper);
+	color: var(--ink);
+	font-family: StudioText, sans-serif;
+}
+body.mica-interior :is(.mica-page, .site-main, .workshops-container, .woocommerce) {
+	font-family: StudioText, sans-serif;
+	color: var(--ink);
+}
+body.mica-interior h1:not(.site-title) {
+	margin: 0 0 1.75rem;
+	padding: 1.6rem 5% 1.7rem;
+	border: 0;
+	border-inline-start: .4rem solid var(--gilt);
+	background: var(--ink);
+	color: var(--paper);
+	font: 400 4rem/1 StudioDisplay, sans-serif;
+	letter-spacing: 0;
+	text-align: start;
+	overflow-wrap: anywhere;
+}
+body.mica-interior :is(h2,h3,h4):not(.screen-reader-text) {
+	font-family: StudioDisplay, sans-serif;
+	font-weight: 400;
+	line-height: 1.12;
+	letter-spacing: 0;
+	overflow-wrap: break-word;
+}
+body.mica-interior :is(.page-header,.werk-header,.gedicht-header,.workshop-single-header) {
+	background: transparent;
+	border: 0;
+	text-align: start;
+}
+.mica-interior .mica-page > article > :is(p,ul,ol,blockquote,.wp-block-heading) {
+	max-width: 69ch;
+	margin-inline: auto;
+}
+.mica-interior .mica-page > article > p {line-height: 1.8}
+.mica-interior .mica-page blockquote {border-inline-start: 3px solid var(--gilt); padding-inline-start: 1.3rem}
+body.mica-interior :is(.werk-item,.werk-serie-item,.workshop-card,.gedicht-zettel,.publikation-item,.related-workshop-card) {
+	background: var(--paper);
+	border: 0;
+	border-block-start: 1px solid var(--studio-rule);
+	border-radius: 0;
+	box-shadow: none;
+	transform: none;
+}
+body.mica-interior :is(.workshop-hero-card,.workshop-card img,.werk-item img,.werk-serie-item img) {border-radius: 0}
+body.mica-interior :is(.werk-title,.workshop-title,.gedicht-zettel-titel,.publikation-titel) {color: var(--ink)}
+body.mica-interior :is(.hero-button,.woocommerce a.button,.woocommerce button.button,.wc-block-components-checkout-place-order-button,.wc-block-cart__submit-button,.wp-block-button__link:not(.has-background)) {
+	background: var(--ink);
+	color: white;
+	border-radius: 0;
+	font-family: StudioText, sans-serif;
+}
+.mica-interior :is(input,select,textarea,button) {font-family: inherit}
+.mica-interior :is(a,button,input,textarea,select,summary):focus-visible {outline: 3px solid currentColor; outline-offset: 3px}
+@media (max-width: 680px) {
+	body.mica-interior h1:not(.site-title) {font-size: 2.85rem; padding: 1.15rem 5%; margin-bottom: 1.25rem}
+	.mica-interior .mica-page {margin-block: 2rem}
+}
 @font-face{font-family:StudioDisplay;src:url(bebas.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:StudioText;src:url(montserrat.woff2) format('woff2');font-weight:100 900;font-display:swap}
 :root{--ink:#162d25;--gilt:#efd78a;--paper:#fafaf6;color:var(--ink);background:var(--paper);font-family:StudioText, sans-serif;line-height:1.55}

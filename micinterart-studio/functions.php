@@ -13,6 +13,13 @@ add_action('after_setup_theme', static function () {
     register_nav_menus(['menu_1' => 'Navigation', 'footer' => 'Footer']);
 });
 
+add_filter('body_class', static function ($classes) {
+    if (!is_front_page()) {
+        $classes[] = 'mica-interior';
+    }
+    return $classes;
+});
+
 add_action('wp_enqueue_scripts', static function () {
     wp_enqueue_style('mica-studio', get_stylesheet_uri(), [], wp_get_theme()->get('Version'));
 }, 50);
