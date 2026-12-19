@@ -29,21 +29,15 @@ $detail = $studio_photo ?: ($works ? get_post_thumbnail_id($works[0]) : 0);
 </section>
 <section id="workshops" class="mica-agenda"><p class="mica-mark">03 / <?php echo esc_html($chapters); ?> &nbsp; <?php echo esc_html(mica_text('Kalender', 'Calendar')); ?></p><h2>Workshops</h2>
 <?php foreach ($events as $event) : $date = date_create_immutable(get_post_meta($event->ID, '_workshop_datum', true), wp_timezone()); if (!$date) { continue; } ?>
-<?php $product = wc_get_product($event->ID);
-$price = $product ? $product->get_price_html() : '';
-$hours = get_post_meta($event->ID, '_workshop_dauer_stunden', true); ?>
-<a class="mica-event" href="<?php echo esc_url(get_permalink($event)); ?>"><time datetime="<?php echo esc_attr($date->format('Y-m-d')); ?>"><?php echo esc_html(wp_date('d. M Y', $date->getTimestamp(), wp_timezone())); ?></time><span><strong><?php echo esc_html(get_the_title($event)); ?></strong><?php if ($price || $hours) : ?><small class="mica-event-info"><?php echo wp_kses_post($price); ?><?php if ($price && $hours) { echo ' · '; } ?><?php if ($hours) { echo esc_html($hours . mica_text(' Std.', ' h')); } ?></small><?php endif; ?></span><span aria-hidden="true">→</span></a><?php endforeach; ?>
+<?php $hours = get_post_meta($event->ID, '_workshop_dauer_stunden', true); ?>
+<a class="mica-event" href="<?php echo esc_url(get_permalink($event)); ?>"><time datetime="<?php echo esc_attr($date->format('Y-m-d')); ?>"><?php echo esc_html(wp_date('d. M Y', $date->getTimestamp(), wp_timezone())); ?></time><span><strong><?php echo esc_html(get_the_title($event)); ?></strong><?php if ($hours) : ?><small class="mica-event-info"><?php echo esc_html($hours . mica_text(' Std.', ' h')); ?></small><?php endif; ?></span><span aria-hidden="true">→</span></a><?php endforeach; ?>
 <?php if (!$events) : ?><p><?php echo esc_html(mica_text('Aktuell sind keine neuen Termine angekündigt.', 'No upcoming dates have been announced.')); ?></p><?php endif; ?><a class="mica-more" href="<?php echo esc_url(get_post_type_archive_link('workshop') ?: home_url('/workshops/')); ?>"><?php echo esc_html(mica_text('Alle Workshops', 'All workshops')); ?> →</a>
 </section>
 <section id="werke" class="mica-works"><p class="mica-mark">04 / <?php echo esc_html($chapters); ?> &nbsp; <?php echo esc_html(mica_text('Auswahl', 'Selection')); ?></p><h2><?php echo esc_html(mica_text('Die Werke', 'The artworks')); ?></h2><div class="mica-hang"><?php foreach ($works as $work) : ?><a href="<?php echo esc_url(get_permalink($work)); ?>"><?php echo get_the_post_thumbnail($work, 'large'); ?><strong><?php echo esc_html(get_the_title($work)); ?> →</strong></a><?php endforeach; ?></div><a class="mica-more" href="<?php echo esc_url(home_url('/werke/')); ?>"><?php echo esc_html(mica_text('Zur Werkschau', 'View all artworks')); ?> →</a></section>
 <?php if ($poems) : $poem = $poems[0]; ?>
 <section class="mica-reading" aria-labelledby="mica-reading-title"><p class="mica-mark">05 / 06 &nbsp; <?php echo esc_html(mica_text('Lyrik', 'Poetry')); ?></p>
 <h2 id="mica-reading-title"><?php echo esc_html(get_the_title($poem)); ?></h2>
-<?php $verse = preg_replace('~<br\b[^>]*>\s*~i', "\n", strip_shortcodes($poem->post_content));
-$verse = preg_replace('~</p>\s*~i', "\n\n", $verse);
-$lines = preg_split('/\R/u', trim(wp_strip_all_tags($verse)));
-$excerpt = rtrim(implode("\n", array_slice($lines, 0, 8))); ?>
-<blockquote><?php echo nl2br(esc_html($excerpt)); ?><?php if (count($lines) > 8) : ?><br>…<?php endif; ?></blockquote>
+<blockquote><?php echo esc_html(wp_trim_words(wp_strip_all_tags(strip_shortcodes(str_replace(['<br>', '<br/>', '<br />', '</p>'], ' ', $poem->post_content))), 32, ' …')); ?></blockquote>
 <a class="mica-more" href="<?php echo esc_url(get_permalink($poem)); ?>"><?php echo esc_html(mica_text('Gedicht lesen', 'Read the poem')); ?> →</a></section>
 <?php endif; ?>
 <section id="anfahrt" class="mica-arrival" aria-labelledby="mica-arrival-title">
