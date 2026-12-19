@@ -2,14 +2,7 @@
 get_header();
 $bio = mica_bio();
 $portrait = $bio ? get_post_thumbnail_id($bio) : 0;
-$intro = '';
-if ($bio) {
-    if (!$portrait && preg_match('/\bwp-image-(\d+)\b/', $bio->post_content, $match)) { $portrait = (int) $match[1]; }
-    if (preg_match('~<p\b[^>]*>(.*?)</p>~is', $bio->post_content, $match)) {
-        $intro = wp_strip_all_tags(preg_replace('~<br\s*/?>~i', ' ', $match[1]));
-        $intro = preg_split('/(?<=[.!?])\s+/u', trim($intro), 2)[0];
-    }
-}
+if ($bio && !$portrait && preg_match('/\bwp-image-(\d+)\b/', $bio->post_content, $match)) { $portrait = (int) $match[1]; }
 $works = mica_products('werk');
 $events = mica_products('workshop');
 $poems = get_posts(['post_type' => 'gedicht', 'post_status' => 'publish', 'has_password' => false, 'posts_per_page' => 1, 'suppress_filters' => false]);
@@ -19,8 +12,18 @@ $detail = $studio_photo ?: ($works ? get_post_thumbnail_id($works[0]) : 0);
 ?>
 <main id="primary" class="mica-tour">
 <section class="mica-hero<?php echo $portrait ? '' : ' no-portrait'; ?>">
-<?php if ($portrait) : ?><div class="mica-portrait"><?php echo wp_get_attachment_image($portrait, '1536x1536', false, ['alt' => get_post_meta($portrait, '_wp_attachment_image_alt', true) ?: mica_text('Micaella Cervinscaia, Mixed-Media-Künstlerin in Morsbach', 'Micaella Cervinscaia, mixed-media artist in Morsbach'), 'fetchpriority' => 'high', 'loading' => 'eager', 'sizes' => '(max-width: 680px) 100vw, 68vw']); ?></div><?php endif; ?>
-<div class="mica-sign"><p class="mica-mark">01 / <?php echo esc_html($chapters); ?> &nbsp; Morsbach</p><h1>Micaella<br><span>Cervinscaia</span></h1><div class="mica-lead"><?php echo esc_html(wp_trim_words($intro, 14, ' …')); ?></div><div class="mica-links"><?php if ($bio) : ?><a href="<?php echo esc_url(get_permalink($bio)); ?>"><?php echo esc_html(mica_text('Über mich', 'About me')); ?> →</a><?php endif; ?><a href="#atelier"><?php echo esc_html(mica_text('Das Atelier entdecken', 'Discover the studio')); ?> ↓</a></div></div></section>
+<div class="mica-sign">
+    <p class="mica-mark">Morsbach</p>
+    <h1>Micaella<br><span>Cervinscaia</span></h1>
+    <p class="mica-lead"><?php echo esc_html(mica_text('Ich bin Mixed-Media-Künstlerin und Gründerin von micinterart.', 'I am a mixed-media artist and the founder of micinterart.')); ?></p>
+    <div class="mica-links">
+        <a href="#werke"><?php echo esc_html(mica_text('Werke ansehen', 'View artworks')); ?> <span aria-hidden="true">↓</span></a>
+        <a href="#workshops">Workshops <span aria-hidden="true">↓</span></a>
+        <?php if ($bio) : ?><a href="<?php echo esc_url(get_permalink($bio)); ?>"><?php echo esc_html(mica_text('Über mich', 'About me')); ?> <span aria-hidden="true">→</span></a><?php endif; ?>
+    </div>
+</div>
+<?php if ($portrait) : ?><div class="mica-portrait"><?php echo wp_get_attachment_image($portrait, '1536x1536', false, ['alt' => get_post_meta($portrait, '_wp_attachment_image_alt', true) ?: mica_text('Micaella Cervinscaia, Mixed-Media-Künstlerin in Morsbach', 'Micaella Cervinscaia, mixed-media artist in Morsbach'), 'fetchpriority' => 'high', 'loading' => 'eager', 'sizes' => '(max-width: 680px) 85vw, 42vw']); ?></div><?php endif; ?>
+</section>
 <section id="atelier" class="mica-room"><div class="mica-room-head"><p class="mica-mark">02 / <?php echo esc_html($chapters); ?></p><h2><?php echo esc_html(mica_text('Im Atelier', 'In the studio')); ?></h2></div>
 <?php if ($detail) : ?><figure class="mica-material"><?php echo wp_get_attachment_image($detail, 'full'); ?><figcaption><?php echo esc_html($studio_photo ? mica_text('Atelier Morsbach', 'Morsbach studio') : mica_text('Werkdetail', 'Artwork detail') . ' / ' . get_the_title($works[0])); ?></figcaption></figure><?php endif; ?>
 <section id="schichten" class="mica-process" aria-labelledby="mica-process-title"><header><p class="mica-mark">01 — 03</p><h3 id="mica-process-title"><?php echo esc_html(mica_text('Schicht für Schicht', 'Layer by layer')); ?></h3></header><div class="mica-stages"><?php foreach (['ground', 'layers', 'finished'] as $slot) { mica_tour_frame($slot); } ?></div></section></section>

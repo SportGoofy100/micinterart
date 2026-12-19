@@ -1,24 +1,60 @@
+.mica-tour .mica-hero {
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	align-items: center;
+	gap: 2rem;
+	min-height: 0;
+	padding: 2.75rem 7%;
+}
+.mica-tour .mica-hero.no-portrait { grid-template-columns: minmax(0, 1fr); }
 .mica-hero .mica-portrait {
-	inset: 9% 6% 10% 50%;
-	box-sizing: border-box;
-	padding: .7rem .7rem 1.8rem;
+	position: relative;
+	inset: auto;
+	z-index: auto;
+	width: fit-content;
+	max-width: 100%;
+	height: auto;
+	min-height: 0;
+	justify-self: center;
+	padding: .65rem .65rem 1.25rem;
 	background: #faf7ee;
 	box-shadow: .35rem .85rem 1.65rem #0005;
 	clip-path: none;
 	animation: none;
 	transform: rotate(2deg);
 }
-.mica-hero .mica-portrait img { display: block; }
-.mica-hero .mica-sign { background: transparent; }
+.mica-hero .mica-portrait img { display: block; width: auto; height: auto; max-height: 29rem; object-fit: contain; object-position: center; }
+.mica-hero .mica-sign { width: auto; max-width: none; padding: 0; background: transparent; }
+.mica-hero .mica-sign h1 {
+	font: 500 3.65rem/1.05 StudioText, sans-serif;
+	margin: .35em 0;
+	overflow-wrap: anywhere;
+}
+.mica-hero .mica-lead { margin: 0; }
+.mica-hero .mica-links { gap: .6rem 1.2rem; }
+.mica-hero .mica-links a:first-child { color: var(--gilt); }
+.mica-hero + .mica-room { padding-top: 2.5rem; }
+body:has(.mica-tour) .mica-mast .mica-brand {
+	gap: .85rem;
+	font: 600 1.15rem/1.2 StudioText, sans-serif;
+}
+body:has(.mica-tour) .mica-mast nav > a {
+	padding-block: .3rem;
+	background: transparent;
+	box-shadow: none;
+	text-decoration: none;
+}
+body:has(.mica-tour) .mica-mast nav > a:hover { text-decoration: underline; }
+@media (max-width: 1050px) {
+	.mica-hero .mica-sign h1 { font-size: 2.75rem; }
+	.mica-hero .mica-portrait img { max-height: 23rem; }
+}
 @media (max-width: 680px) {
+	.mica-tour .mica-hero { grid-template-columns: minmax(0, 1fr); gap: 1.35rem; padding: 1.5rem 7% 1.75rem; }
+	.mica-hero .mica-sign h1 { font-size: 2.3rem; }
 	.mica-hero .mica-portrait {
-		inset: auto;
-		margin: 1.75rem 8% .5rem;
-		height: auto;
-		min-height: 0;
-		aspect-ratio: 5 / 4;
 		transform: rotate(1.5deg);
 	}
+	.mica-hero .mica-portrait img { max-height: 15rem; }
 }
 /*
 Theme Name: MicInterArt Studio

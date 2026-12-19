@@ -8,31 +8,21 @@ $style = file_get_contents("$target/style.css");
 $newStyle = file_get_contents("$source/style.css");
 $newTemplate = file_get_contents("$source/front-page.php");
 $header = strpos($newStyle, '/*');
-if ($header === false || !str_starts_with($newStyle, '.mica-hero .mica-portrait {')) {
-    throw new RuntimeException('Postcard CSS block not found.');
+if ($header === false || !str_starts_with($newStyle, '.mica-tour .mica-hero {') || !str_contains($style, 'Theme Name: MicInterArt Studio')) {
+    throw new RuntimeException('Unexpected Studio stylesheet.');
 }
-$postcard = rtrim(substr($newStyle, 0, $header));
-if (!str_contains($style, $postcard)) {
-    if (str_contains($style, '.mica-hero .mica-portrait {') || !str_contains($style, 'Theme Name: MicInterArt Studio')) {
-        throw new RuntimeException('Unexpected staging stylesheet.');
+$heroStyle = rtrim(substr($newStyle, 0, $header));
+if (!str_contains($style, $heroStyle)) {
+    $style = preg_replace('/^\.mica-hero \.mica-portrait \{\R\h*inset: 9% 6% 10% 50%;\R.*?^\h*transform: rotate\(1\.5deg\);\R\h*}\R}\R?/ms', '', $style);
+    if ($style === null || preg_match('/^\.mica-(?:tour \.mica-hero|hero \.mica-portrait) \{/m', $style)) {
+        throw new RuntimeException('Unexpected installed Hero override.');
     }
-    $style = rtrim($style) . "\n\n$postcard\n";
+    $style = rtrim($style) . "\n\n$heroStyle\n";
 }
-$pattern = '/^(\h*\$intro = wp_strip_all_tags\(preg_replace\([^\r\n]+;)(?:\R(\h*\$intro = preg_split\([^\r\n]+;))?/m';
-if (preg_match_all($pattern, $newTemplate, $sourceMatches) !== 1 || empty($sourceMatches[2][0]) || preg_match_all($pattern, $template, $matches) !== 1) {
-    throw new RuntimeException('Biography extraction not recognized.');
+$pattern = '/^<section class="mica-hero<\?php .*?\R(?=<section id="atelier")/ms';
+if (preg_match_all($pattern, $newTemplate, $sourceMatches) !== 1 || preg_match_all($pattern, $template, $matches) !== 1 || !str_contains($matches[0][0], 'mica-portrait')) {
+    throw new RuntimeException('Unexpected Studio Hero markup.');
 }
-if (trim($matches[1][0]) !== trim($sourceMatches[1][0])) {
-    throw new RuntimeException('Unexpected biography extraction.');
-}
-if ($matches[2][0] === '') {
-    $template = str_replace($matches[1][0], $matches[1][0] . "\n" . $sourceMatches[2][0], $template);
-} elseif (trim($matches[2][0]) !== trim($sourceMatches[2][0])) {
-    throw new RuntimeException('Unexpected biography sentence filter.');
-}
-$limit = 'wp_trim_words($intro, ';
-if (substr_count($template, $limit) !== 1 || !preg_match('/wp_trim_words\(\$intro, (28|14),/', $template)) {
-    throw new RuntimeException('Unexpected biography length.');
-}
-file_put_contents("$target/front-page.php", str_replace($limit . '28,', $limit . '14,', $template));
+$template = str_replace($matches[0][0], $sourceMatches[0][0], $template);
+file_put_contents("$target/front-page.php", $template);
 file_put_contents("$target/style.css", $style);
