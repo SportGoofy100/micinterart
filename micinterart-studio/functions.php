@@ -42,6 +42,13 @@ function mica_products($type) {
         $args += ['meta_key' => '_workshop_datum', 'meta_value' => current_datetime()->format('Y-m-d'), 'meta_compare' => '>=', 'meta_type' => 'DATE', 'orderby' => ['meta_value' => 'ASC', 'ID' => 'ASC']];
     } else {
         $args['meta_query'] = [['key' => '_thumbnail_id', 'value' => 0, 'compare' => '>', 'type' => 'NUMERIC']];
+        $featured_args = $args;
+        $featured_args['tax_query'][] = ['taxonomy' => 'product_visibility', 'field' => 'slug', 'terms' => 'featured'];
+        $featured = get_posts($featured_args);
+        if (count($featured) === 3) { return $featured; }
+        $args['post__not_in'] = wp_list_pluck($featured, 'ID');
+        $args['posts_per_page'] -= count($featured);
+        return array_merge($featured, get_posts($args));
     }
     return get_posts($args);
 }
@@ -72,6 +79,8 @@ function mica_tour_frame($slot) {
 
 add_action('customize_register', static function ($manager) {
     $manager->add_section('mica_studio', ['title' => 'MicInterArt Atelier']);
+    $manager->add_setting('mica_arrival_note', ['sanitize_callback' => 'sanitize_text_field']);
+    $manager->add_control('mica_arrival_note', ['label' => 'Hinweis zum Eingang', 'section' => 'mica_studio', 'type' => 'text']);
     $manager->add_setting('mica_studio_image', ['sanitize_callback' => 'absint']);
     $manager->add_control(new WP_Customize_Media_Control($manager, 'mica_studio_image', ['label' => 'Atelierfoto', 'section' => 'mica_studio', 'mime_type' => 'image']));
     foreach (mica_tour_slots() as $slot => $label) {
