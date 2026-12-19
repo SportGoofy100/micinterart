@@ -1,19 +1,42 @@
 /*
 Theme Name: MicInterArt Studio
 Description: Ein Rundgang mit Micaella Cervinscaia durch Atelier, Workshops und Werke.
-Version: 1.2.1
+Version: 1.3.1
 Requires PHP: 7.4
 */
 
+.mica-process,.mica-doorway{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);align-items:start;gap:5%}
+.mica-process,.mica-table{margin-top:4rem;padding-top:2.25rem;border-top:1px solid currentColor}
+.mica-tour .mica-process h3,.mica-tour .mica-table h3{font:normal 3.5rem/1 StudioDisplay,sans-serif;color:inherit;margin:.5rem 0 1.2rem}
+.mica-tour .mica-frame{margin:0;min-width:0;position:relative;background:#fafaf6;color:#162d25}
+.mica-frame>img,.mica-proof{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain}
+.mica-proof{position:relative;display:grid;place-items:center;background-color:var(--proof,#dfd7bd);background-image:repeating-linear-gradient(135deg,transparent 0 13px,#162d2516 13px 14px)}
+.mica-proof:before{content:"";position:absolute;inset:9%;border:1px solid #162d2555}
+.mica-proof span{background:#fafaf6;color:#162d25;padding:.35rem .8rem;text-transform:uppercase;font:600 .7rem StudioText,sans-serif;letter-spacing:.12em}
+.mica-frame-layers,.mica-frame-result_2{--proof:#d1b0a2}.mica-frame-finished,.mica-frame-result_3{--proof:#afc4b5}
+.mica-frame figcaption{padding:.55rem .7rem;font:600 .9rem/1.35 StudioText,sans-serif}
+.mica-stages{display:grid;gap:12vh}.mica-frame-table>img,.mica-frame-table .mica-proof{aspect-ratio:3/1;object-fit:cover}
+.mica-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2%;margin-top:1rem}
+.mica-doorway{padding:4rem 7%;align-items:center;background:#efd78a;color:#162d25}
+@media(min-width:681px) and (min-height:550px) and (prefers-reduced-motion:no-preference){.mica-process>header,.mica-stages .mica-frame{position:sticky;top:12vh}.mica-stages .mica-frame>img,.mica-stages .mica-proof{max-height:62vh}}
+@media(max-width:680px){.mica-process,.mica-doorway{grid-template-columns:1fr;gap:1rem}.mica-results{grid-template-columns:1fr;gap:1rem}.mica-stages{gap:1rem}.mica-doorway{padding:3rem 6%}.mica-frame-table>img,.mica-frame-table .mica-proof{aspect-ratio:3/2}}
 .home .wc-gzd-legal-guarantee-footer{display:none!important}
-@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.mica-atlas img.mica-building{animation-name:mica-flight-building;animation-range:entry 10% entry 100%}@keyframes mica-flight-building{0%,70%{opacity:0;transform:scale(1)}100%{opacity:1;transform:scale(1.18)}}}}
 .mica-reading{padding:5rem 7%;border-top:1px solid var(--ink)}
 .mica-reading h2{max-width:18ch;overflow-wrap:anywhere}.mica-reading blockquote{max-width:40ch;margin:2rem 0 0;padding-left:1.25rem;border-left:3px solid var(--gilt);font:italic 1.5rem/1.55 Georgia,serif}
-.mica-arrival{position:relative;isolation:isolate;min-height:36rem;display:grid;align-items:end;color:white;background:var(--ink)}
+.mica-arrival,.mica-arrival-scene{background:var(--ink);color:white}.mica-arrival-scene{position:relative;isolation:isolate;min-height:36rem;display:grid;align-items:end}
 .mica-atlas,.mica-atlas img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.mica-atlas{z-index:-1;overflow:hidden}.mica-atlas:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#0c211cef)}
 .mica-pin{position:absolute;z-index:1;top:50%;left:50%;border-left:3px solid var(--gilt);padding:.2rem .6rem;background:var(--ink);font-size:.8rem;font-weight:600}
 .mica-arrival-copy{padding:2rem 7% 3.5rem}.mica-arrival-copy .mica-more{margin-top:.5rem}.mica-map-credit{position:absolute;bottom:.5rem;right:2%;background:var(--ink);padding:.1rem .4rem;font-size:.65rem}
-@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.mica-arrival{view-timeline-name:--mica-flight}.mica-atlas img{animation:mica-flight-wide linear both;animation-timeline:--mica-flight;animation-range:entry 10% cover 66%}.mica-atlas img.mica-air{animation-name:mica-flight-near}@keyframes mica-flight-wide{to{transform:scale(4)}}@keyframes mica-flight-near{0%,28%{opacity:0;transform:scale(1)}80%,100%{opacity:1;transform:scale(1.35)}}}}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+	.mica-arrival{min-height:230svh;view-timeline-name:--mica-flight}
+	.mica-arrival-scene{position:sticky;top:0;min-height:100svh}
+	.mica-atlas img{animation:mica-flight-wide linear both;animation-timeline:--mica-flight;animation-range:contain 5% contain 90%}
+	.mica-atlas img.mica-air{animation-name:mica-flight-near}
+	.mica-atlas img.mica-building{animation-name:mica-flight-building}
+	@keyframes mica-flight-wide{to{transform:scale(4)}}
+	@keyframes mica-flight-near{0%,25%{opacity:0;transform:scale(1)}60%,100%{opacity:1;transform:scale(1.35)}}
+	@keyframes mica-flight-building{0%,65%{opacity:0;transform:scale(1)}100%{opacity:1;transform:scale(1.18)}}
+}}
 .wpcf7-form label,
 .wpcf7-form .wpcf7-form-control-wrap { display: block; max-width: 100%; }
 .wpcf7-form .wpcf7-text,

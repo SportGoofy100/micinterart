@@ -2,6 +2,25 @@
 
 [Rundgang im Browser](atelierfolge.html) · [Desktop-Mockup](desktop.png) · [Mobil-Mockup](mobil.png)
 
+## Entscheidungsstand: MicInterArt Studio
+
+**Wann und wo:** Projektchat in VS Code mit GitHub Copilot, 16./17.12.2026, Chat-ID `3f2de179-a371-4ba5-80ab-eb0e11505f74`. Ausgangsauftrag: „baue für micinterart.de bitte auch ein WorPress Theme im Scrollytelling Stil.“ Auftrag für die Fotoabschnitte: „Dann baue doch die Sektionen schon mal ein, so dass sie nur noch mit Bildern ‘gefüllt’ werden müssen und wir schon eine vorschau haben.“ Notiert am 17.12.2026.
+
+| Entscheidung | Warum |
+| --- | --- |
+| Ein eigenständiges WordPress-Theme **MicInterArt Studio** statt einer Vorlage im Blocksy-Child-Theme. Bestehende Werke, Gedichte, Workshops und WooCommerce-Kaufwege weiterverwenden. | Der Rundgang soll unverkennbar zu MicInterArt gehören, mit eigener Bildsprache, Bebas Neue und Montserrat. Die Redaktion soll Inhalte, Preise und Termine nicht doppelt pflegen. |
+| Ein echtes Gedicht aus WordPress als Lesepause. Die Anfahrt führt per Satellitenansicht bis Bitze 2 in Morsbach. Das große Germanized-Hinweisplakat wird nur auf der Startseite ausgeblendet. | Die Tour verbindet Kunst, Wort und den tatsächlichen Ort. Das Plakat soll den Rundgang nicht unterbrechen; andere Seiten bleiben von dieser Änderung unberührt. |
+| [Schicht für Schicht](https://test.micinterart.de/staging/#schichten) im Atelierkapitel: erster Farbauftrag, nächste Schicht, fertiges Werk. | Drei Aufnahmen desselben Werks machen sichtbar, was sich beim Arbeiten verändert. Ein gleicher Blickwinkel erleichtert den Vergleich. |
+| [Am selben Tisch](https://test.micinterart.de/staging/#werktisch) nach den Workshopterminen: ein Foto des gemeinsamen Arbeitstischs und drei Workshoparbeiten. | Die Termine beantworten das Wann; die Bilder zeigen, wie dort gearbeitet wird und wie unterschiedlich Ergebnisse ausfallen können. Keine erfundenen Teilnehmerstimmen. |
+| [Vor der Ateliertür](https://test.micinterart.de/staging/#ateliertuer) direkt nach der Karte: ein Foto des Eingangs. | Nach dem Blick von oben zeigt die Tür den Ort so, wie Besucher ihn bei der Ankunft sehen. |
+| Alle acht Fotoplätze sind zunächst beschriftete Platzhalter. Bilder lassen sich einzeln unter **Design → Customizer → MicInterArt Atelier** auswählen. Vorschau nur unter **`test.micinterart.de/staging/`**. | So lässt sich die Bildfolge schon vor dem Fotografieren beurteilen. Für die späteren Fotos braucht es weder eine Codeänderung noch einen neuen Upload des Themes; die öffentliche Website bleibt unverändert. |
+
+**Nachweis:** Theme-Commit `ef7d843`. Im Staging-Browser waren alle acht Platzhalter bei 390 und 1440 Pixeln Breite sichtbar, ohne horizontales Überlaufen. Die drei Workshoparbeiten standen mobil untereinander und am Desktop nebeneinander. **Offen:** Originalfotos auswählen und einsetzen. Ein Teilnehmerzitat kommt nur mit echtem Wortlaut und Freigabe infrage; es ist kein Bestandteil der Vorschau.
+
+## Ursprünglicher Entwurf
+
+Die folgenden Abschnitte dokumentieren das erste Mockup. Insbesondere die damalige Blocksy-Empfehlung ist durch den Entscheidungsstand oben ersetzt.
+
 **Leitidee:** Die Startseite hängt jeweils ein Werk auf. Erst kommt man ihm so nahe, dass nur eine Stelle zu sehen ist. Dann tritt man zurück, liest ein Gedicht und entdeckt eine Möglichkeit, selbst mit Farbe zu arbeiten. Wer gezielt ein Werk sucht, soll die Hängung überspringen können. Das Scrolltempo bestimmt immer der Besucher.
 
 ## Die erste Hängung

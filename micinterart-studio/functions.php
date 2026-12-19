@@ -46,8 +46,37 @@ function mica_products($type) {
     return get_posts($args);
 }
 
+function mica_tour_slots() {
+    return [
+        'ground' => mica_text('Der erste Farbauftrag', 'The first layer of colour'),
+        'layers' => mica_text('Die nächste Schicht', 'The next layer'),
+        'finished' => mica_text('Das fertige Werk', 'The finished piece'),
+        'table' => mica_text('Der gemeinsame Arbeitstisch', 'The shared worktable'),
+        'result_1' => mica_text('Workshoparbeit I', 'Workshop piece I'),
+        'result_2' => mica_text('Workshoparbeit II', 'Workshop piece II'),
+        'result_3' => mica_text('Workshoparbeit III', 'Workshop piece III'),
+        'door' => mica_text('Die Ateliertür', 'The studio door'),
+    ];
+}
+
+function mica_tour_frame($slot) {
+    $label = mica_tour_slots()[$slot];
+    $photo = wp_get_attachment_image(absint(get_theme_mod('mica_photo_' . $slot)), 'large', false, ['loading' => 'lazy']);
+    ?>
+    <figure class="mica-frame mica-frame-<?php echo esc_attr($slot); ?>">
+        <?php if ($photo) { echo $photo; } else { ?><div class="mica-proof" aria-hidden="true"><span><?php echo esc_html(mica_text('Bildplatz', 'Photo placeholder')); ?></span></div><?php } ?>
+        <figcaption><?php echo esc_html($label); ?></figcaption>
+    </figure>
+    <?php
+}
+
 add_action('customize_register', static function ($manager) {
     $manager->add_section('mica_studio', ['title' => 'MicInterArt Atelier']);
     $manager->add_setting('mica_studio_image', ['sanitize_callback' => 'absint']);
     $manager->add_control(new WP_Customize_Media_Control($manager, 'mica_studio_image', ['label' => 'Atelierfoto', 'section' => 'mica_studio', 'mime_type' => 'image']));
+    foreach (mica_tour_slots() as $slot => $label) {
+        $setting = 'mica_photo_' . $slot;
+        $manager->add_setting($setting, ['sanitize_callback' => 'absint']);
+        $manager->add_control(new WP_Customize_Media_Control($manager, $setting, ['label' => $label, 'section' => 'mica_studio', 'mime_type' => 'image']));
+    }
 });
