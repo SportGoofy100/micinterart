@@ -1076,6 +1076,9 @@ if ($next_workshop) :
     echo '<div class="workshop-section ' . esc_attr($section_class) . '" style="margin-bottom: 0;">';
     echo '<div class="section-header">';
     echo '<h2 class="section-title">' . ($is_kind ? ($is_en ? 'Young Studio' : 'Junges Atelier') : ($is_en ? 'Art Courses for Adults' : 'Atelierkurse für Erwachsene')) . '</h2>';
+    if ($is_kind) {
+        echo '<p class="section-subtitle">' . ($is_en ? 'Creative space for art & birthdays' : 'Freier Raum für Kunst & Geburtstage') . '</p>';
+    }
     echo '</div>';
     
     // Hero Card
@@ -1132,25 +1135,22 @@ endif;
 // KINDERWORKSHOPS SECTION
 // ============================================================================
 
-if (!empty($kinder_upcoming)) :
+$kinder_display = array_filter($kinder_upcoming, function($w) use ($displayed_ids) {
+    return !in_array($w['post']->ID, $displayed_ids);
+});
+if (!empty($kinder_display)) :
     echo '<div class="workshop-section kinder">';
-    echo '<div class="section-header">';
-    echo '<h2 class="section-title">' . ($is_en ? 'Young Studio' : 'Junges Atelier') . '</h2>';
-    echo '<p class="section-subtitle">' . ($is_en ? 'Creative space for art & birthdays' : 'Freier Raum für Kunst & Geburtstage') . '</p>';
-    echo '</div>';
-    
-    // Filtere bereits in Hero angezeigten Workshop
-    $kinder_display = array_filter($kinder_upcoming, function($w) use ($displayed_ids) {
-        return !in_array($w['post']->ID, $displayed_ids);
-    });
-    
-    if (!empty($kinder_display)) :
-        echo '<div class="workshops-grid">';
-        foreach ($kinder_display as $workshop) :
-            display_workshop_card($workshop);
-        endforeach;
+    if (!$next_workshop || $hero_section !== 'kinder') :
+        echo '<div class="section-header">';
+        echo '<h2 class="section-title">' . ($is_en ? 'Young Studio' : 'Junges Atelier') . '</h2>';
+        echo '<p class="section-subtitle">' . ($is_en ? 'Creative space for art & birthdays' : 'Freier Raum für Kunst & Geburtstage') . '</p>';
         echo '</div>';
     endif;
+    echo '<div class="workshops-grid">';
+    foreach ($kinder_display as $workshop) :
+        display_workshop_card($workshop);
+    endforeach;
+    echo '</div>';
     
     echo '</div>';
 endif;
@@ -1159,21 +1159,19 @@ endif;
 // ATELIERKURSE SECTION
 // ============================================================================
 
-if (!empty($erwachsenen_upcoming)) :
+$erwachsenen_display = array_filter($erwachsenen_upcoming, function($w) use ($displayed_ids) {
+    return !in_array($w['post']->ID, $displayed_ids);
+});
+if (!empty($erwachsenen_display)) :
     echo '<div class="workshop-section">';
-    
-    // Filtere bereits in Hero angezeigten Workshop
-    $erwachsenen_display = array_filter($erwachsenen_upcoming, function($w) use ($displayed_ids) {
-        return !in_array($w['post']->ID, $displayed_ids);
-    });
-    
-    if (!empty($erwachsenen_display)) :
-        echo '<div class="workshops-grid">';
-        foreach ($erwachsenen_display as $workshop) :
-            display_workshop_card($workshop);
-        endforeach;
-        echo '</div>';
+    if (!$next_workshop || $hero_section !== 'erwachsenen' || !empty($kinder_display)) :
+        echo '<div class="section-header"><h2 class="section-title">' . ($is_en ? 'Art Courses for Adults' : 'Atelierkurse für Erwachsene') . '</h2></div>';
     endif;
+    echo '<div class="workshops-grid">';
+    foreach ($erwachsenen_display as $workshop) :
+        display_workshop_card($workshop);
+    endforeach;
+    echo '</div>';
     
     echo '</div>';
 endif;
