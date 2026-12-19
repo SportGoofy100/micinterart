@@ -1,3 +1,25 @@
+.mica-hero .mica-portrait {
+	inset: 9% 6% 10% 50%;
+	box-sizing: border-box;
+	padding: .7rem .7rem 1.8rem;
+	background: #faf7ee;
+	box-shadow: .35rem .85rem 1.65rem #0005;
+	clip-path: none;
+	animation: none;
+	transform: rotate(2deg);
+}
+.mica-hero .mica-portrait img { display: block; }
+.mica-hero .mica-sign { background: transparent; }
+@media (max-width: 680px) {
+	.mica-hero .mica-portrait {
+		inset: auto;
+		margin: 1.75rem 8% .5rem;
+		height: auto;
+		min-height: 0;
+		aspect-ratio: 5 / 4;
+		transform: rotate(1.5deg);
+	}
+}
 /*
 Theme Name: MicInterArt Studio
 Description: Ein Rundgang mit Micaella Cervinscaia durch Atelier, Workshops und Werke.

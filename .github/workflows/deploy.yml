@@ -1,4 +1,4 @@
-name: Deploy to micinterart.de via FTP
+name: Deploy to MicInterArt staging
 
 on:
   push:
@@ -6,16 +6,23 @@ on:
       - main
   workflow_dispatch:
     inputs:
-      target:
-        description: Installation auf der Testdomain
+      scope:
+        description: Umfang der Veröffentlichung auf Staging
         type: choice
-        default: root
+        default: studio-hero
         options:
-          - root
-          - staging
+          - studio-hero
+          - full
 
 env:
-  WP_CONTENT: ${{ inputs.target == 'staging' && '/test.micinterart.de/staging/wp-content' || '/test.micinterart.de/wp-content' }}
+  WP_CONTENT: /test.micinterart.de/staging/wp-content
+
+permissions:
+  contents: read
+
+concurrency:
+  group: micinterart-staging-deploy
+  cancel-in-progress: false
 
 jobs:
   lint-php:
@@ -43,7 +50,43 @@ jobs:
           done < <(find micinterart-child micinterart-gallery micinterart-studio -name '*.php' -print0)
           exit $status
 
+  studio-hero:
+    name: Nur Studio-Einstieg auf Staging aktualisieren
+    if: inputs.scope == 'studio-hero' || contains(github.event.head_commit.message, '[studio-hero]')
+    needs: lint-php
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installierten Einstieg aktualisieren
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          path="ftp://${FTP_SERVER}/${WP_CONTENT#/}/themes/micinterart-studio"
+          ftp=(curl --silent --show-error --fail --ssl-reqd --user "$FTP_USERNAME:$FTP_PASSWORD")
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          for file in style.css front-page.php; do
+            "${ftp[@]}" "$path/$file" -o "$work/$file"
+            cp "$work/$file" "$work/$file.orig"
+          done
+          php .github/scripts/studio-hero.php "$work"
+          php -l "$work/front-page.php"
+          for file in style.css front-page.php; do
+            if ! cmp -s "$work/$file" "$work/$file.orig"; then
+              "${ftp[@]}" "$path/$file" -o "$work/check"
+              cmp "$work/$file.orig" "$work/check"
+              "${ftp[@]}" -T "$work/$file" "$path/$file"
+            fi
+            "${ftp[@]}" "$path/$file" -o "$work/check"
+            cmp "$work/$file" "$work/check"
+          done
+
   deploy-theme:
+    if: inputs.scope != 'studio-hero' && !contains(github.event.head_commit.message, '[studio-hero]')
     name: Deploy Child-Theme
     runs-on: ubuntu-latest
     # Nur deployen, wenn alle PHP-Dateien syntaktisch fehlerfrei sind
@@ -65,6 +108,7 @@ jobs:
             **/.git*
             **/.git*/**
             **/.github/**
+            **/wp-config.php
 
   deploy-gallery:
     name: Deploy Gallery-Plugin
