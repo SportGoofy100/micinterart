@@ -58,10 +58,10 @@ function mica_tour_frame($slot, $photo_url = '') {
         'ground' => mica_text('Der erste Farbauftrag', 'The first layer of colour'),
         'layers' => mica_text('Die nächste Schicht', 'The next layer'),
         'finished' => mica_text('Das fertige Werk', 'The finished piece'),
-        'table' => mica_text('Der gemeinsame Arbeitstisch', 'The shared worktable'),
-        'result_1' => mica_text('Workshoparbeit I', 'Workshop piece I'),
-        'result_2' => mica_text('Workshoparbeit II', 'Workshop piece II'),
-        'result_3' => mica_text('Workshoparbeit III', 'Workshop piece III'),
+        'table' => mica_text('Drei Teilnehmerinnen arbeiten am selben Tisch', 'Three participants working at the same table'),
+        'result_1' => mica_text('Ein Lächeln am Arbeitstisch', 'A smile at the worktable'),
+        'result_2' => mica_text('Papier, Farbe und Werkzeuge für die Collage', 'Paper, paint and tools for collage'),
+        'result_3' => mica_text('Ein Blumenbild aus dem Workshop', 'A floral piece from the workshop'),
         'door' => mica_text('Die Ateliertür', 'The studio door'),
     ];
     ?>

@@ -74,6 +74,8 @@ Requires PHP: 7.4
 .mica-frame-layers,.mica-frame-result_2{--proof:#d1b0a2}.mica-frame-finished,.mica-frame-result_3{--proof:#afc4b5}
 .mica-frame figcaption{padding:.55rem .7rem;font:600 .9rem/1.35 StudioText,sans-serif}
 .mica-stages{display:grid;gap:12vh}.mica-frame-table .mica-proof{aspect-ratio:3/1}
+.mica-table>.mica-frame-table:has(>img){max-width:40rem;margin-inline:auto}
+.mica-frame-table>img{aspect-ratio:4/5;object-fit:cover;object-position:center bottom}
 .mica-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2%;margin-top:1rem}
 .mica-doorway{padding:4rem 7%;align-items:center;background:#efd78a;color:#162d25}
 @media(min-width:681px) and (min-height:550px) and (prefers-reduced-motion:no-preference){.mica-process>header,.mica-stages .mica-frame{position:sticky;top:12vh}.mica-stages .mica-proof{max-height:62vh}}
