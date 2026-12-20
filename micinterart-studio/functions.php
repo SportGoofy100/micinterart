@@ -53,6 +53,29 @@ function mica_products($type) {
     return get_posts($args);
 }
 
+function mica_tour_frame($slot, $photo_url = '') {
+    $labels = [
+        'ground' => mica_text('Der erste Farbauftrag', 'The first layer of colour'),
+        'layers' => mica_text('Die nächste Schicht', 'The next layer'),
+        'finished' => mica_text('Das fertige Werk', 'The finished piece'),
+        'table' => mica_text('Der gemeinsame Arbeitstisch', 'The shared worktable'),
+        'result_1' => mica_text('Workshoparbeit I', 'Workshop piece I'),
+        'result_2' => mica_text('Workshoparbeit II', 'Workshop piece II'),
+        'result_3' => mica_text('Workshoparbeit III', 'Workshop piece III'),
+        'door' => mica_text('Die Ateliertür', 'The studio door'),
+    ];
+    ?>
+    <figure class="mica-frame mica-frame-<?php echo esc_attr($slot); ?>">
+        <?php if ($photo_url) : ?>
+        <img src="<?php echo esc_url($photo_url); ?>" alt="<?php echo esc_attr($labels[$slot]); ?>" loading="lazy" decoding="async">
+        <?php else : ?>
+        <div class="mica-proof" aria-hidden="true"><span><?php echo esc_html(mica_text('Bildplatz', 'Photo placeholder')); ?></span></div>
+        <?php endif; ?>
+        <figcaption><?php echo esc_html($labels[$slot]); ?></figcaption>
+    </figure>
+    <?php
+}
+
 add_action('customize_register', static function ($manager) {
     $manager->add_section('mica_studio', ['title' => 'MicInterArt Atelier']);
     $manager->add_setting('mica_arrival_note', ['sanitize_callback' => 'sanitize_text_field']);
